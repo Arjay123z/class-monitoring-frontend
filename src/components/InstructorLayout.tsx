@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { Menu } from 'lucide-react'
+import TopBar from './TopBar'
 import Sidebar from './Sidebar'
 import './InstructorLayout.css'
 
@@ -33,6 +34,7 @@ function InstructorLayout() {
             )}
 
             <main className='layout-main'>
+                <TopBar />
                 <Outlet />
             </main>
         </div>

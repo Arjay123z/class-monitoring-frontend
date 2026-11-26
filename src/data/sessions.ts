@@ -1,7 +1,7 @@
 export type Session = {
     id: string
     name: string
-    type: 'Laboratory Activity' | 'Examination'
+    type: 'Laboratory Activity' | 'Laboratory Examination'
     status: 'Running' | 'Ended'
     className: string
     startedBy: string
