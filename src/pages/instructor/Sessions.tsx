@@ -5,6 +5,8 @@ import { useSession } from "../../context/sessionContext";
 import type { Session } from "../../data/sessions";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { useLab } from "../../context/labContext";
+import { useRules } from "../../context/rulesContext";
+import { describeRuleSet, ruleKeyFor } from "../../data/rules";
 import './Sessions.css'
 
 type SessionType = Session['type']
@@ -49,6 +51,7 @@ const ruleInfo: Record<
 function Sessions() {
     const { session, startSession, endSession } = useSession()
     const {selectedClass} = useLab()
+    const { rules } = useRules()
     const [name, setName] = useState('')
     const [type, setType] = useState<SessionType | null>(null)
     const [nameError, setNameError] = useState('')
@@ -206,7 +209,7 @@ function Sessions() {
                     <Info size={16} />
                     <p>
                         {type
-                        ? ruleInfo[type].summary
+                        ? describeRuleSet(ruleKeyFor(type), rules[ruleKeyFor(type)])
                         : 'Choose a session type to see which rules apply.'}
                     </p>
                 </div>
