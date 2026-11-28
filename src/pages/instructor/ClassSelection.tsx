@@ -1,15 +1,20 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { BookOpen } from "lucide-react";
-import { classes } from "../../data/classes";
 import { getSessionId } from "../../services/sessions";
+import { useLab } from "../../context/labContext";
 import './InstructorLogin.css'
 import './ClassSelection.css'
 
 function ClassSelection() {
     const navigate = useNavigate()
     const instructorId = getSessionId()
+    const { classes, enrollments, selectClass } = useLab()
     const items = classes.filter((c) => c.instructorId === instructorId)
+
+    function countFor(classId: string) {
+        return enrollments.filter((e) => e.classId === classId).length
+    }
 
     useEffect(() => {
         if (!instructorId) {
@@ -48,12 +53,15 @@ function ClassSelection() {
                     <div key={c.id} className="class-row">
                         <div>
                             <strong>{c.name}</strong>
-                            <p>{c.studentCount} students enrolled</p>
+                            <p>{countFor(c.id)} students enrolled</p>
                         </div>
                         <button
                             type="button"
                             className="class-open"
-                            onClick={() => navigate('/instructor/dashboard')}
+                            onClick={() => {
+                                selectClass(c.id)
+                                navigate('/instructor/dashboard')
+                            }}
                         >
                             Open
                         </button>
@@ -66,13 +74,13 @@ function ClassSelection() {
     return (
         <div className="login-page">
             <aside className="login-brand">
-                <div className="login-seal" />
+                <img className="login-seal" src="/seal.png" alt="MSU-Naawan seal" />
                 <h1>CBIT Lab Monitor</h1>
                 <p className="login-system">
                     Class Monitoring and Management System for the Computer Laboratory
                 </p>
                 <p className="login-college">
-                    College of Bussiness and Information Technology
+                    College of Business and Information Technology
                 </p>
 
                 <div className="login-grid">

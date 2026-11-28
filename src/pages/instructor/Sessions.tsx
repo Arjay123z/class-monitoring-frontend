@@ -4,6 +4,7 @@ import { CircleCheck, CirclePlay, Info, Lock } from "lucide-react";
 import { useSession } from "../../context/sessionContext";
 import type { Session } from "../../data/sessions";
 import ConfirmDialog from "../../components/ConfirmDialog";
+import { useLab } from "../../context/labContext";
 import './Sessions.css'
 
 type SessionType = Session['type']
@@ -47,6 +48,7 @@ const ruleInfo: Record<
 
 function Sessions() {
     const { session, startSession, endSession } = useSession()
+    const {selectedClass} = useLab()
     const [name, setName] = useState('')
     const [type, setType] = useState<SessionType | null>(null)
     const [nameError, setNameError] = useState('')
@@ -145,7 +147,7 @@ function Sessions() {
             </p>
 
             <form onSubmit={handleSubmit} noValidate>
-                <p className="ses-class">Class: Class A</p>
+                <p className="ses-class">Class: {selectedClass?.name ?? 'No class selected'}</p>
 
                 <label htmlFor="sessionName" className="ses-label">
                     Session name

@@ -55,7 +55,7 @@ function Dashboard() {
                 </div>
 
                 <div className="dash-card">
-                    <p className="dash-laber">
+                    <p className="dash-label">
                         <span className="dot dot-green" /> Connected
                     </p>
                     <p className="dash-number">
@@ -65,7 +65,7 @@ function Dashboard() {
                 </div>
 
                 <div className="dash-card">
-                    <p className="dash-labl">
+                    <p className="dash-label">
                         <span className="dot dot-gray" /> Disconnected
                     </p>
                     <p className="dash-number">

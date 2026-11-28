@@ -5,6 +5,7 @@ export type Session = {
     status: 'Running' | 'Ended'
     className: string
     startedBy: string
+    instructorId: string
 }
 
 export const currentSession: Session = {
@@ -14,4 +15,5 @@ export const currentSession: Session = {
     status: 'Running',
     className: 'Class A',
     startedBy: 'Instructor A',
+    instructorId: 'INS-001',
 }

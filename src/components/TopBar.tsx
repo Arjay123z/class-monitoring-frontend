@@ -2,12 +2,14 @@ import { Bell, CirclePlay, Monitor } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSession } from "../context/sessionContext";
 import { notifications } from "../data/notification";
+import { useLab } from "../context/labContext";
 import './TopBar.css'
 
 function TopBar() {
     const { session } = useSession()
     const navigate = useNavigate() 
-    const pending = notifications.filter((n) => n,status === 'pending').length
+    const pending = notifications.filter((n) => n.status === 'pending').length
+    const { selectedClass } = useLab()
 
     return (
         <div className="topbar">
@@ -27,7 +29,7 @@ function TopBar() {
                 ) : (
                     <>
                     <strong>No active sessions</strong>
-                    <span className="topbar-text">Class A</span>
+                    <span className="topbar-text">{selectedClass?.name}</span>
                     </>
                 )}
             </div>
@@ -44,7 +46,7 @@ function TopBar() {
                     type="button"
                     className="topbar-bell"
                     aria-label="Notifications"
-                    onClick={() => navigate('./instructor/notification')}
+                    onClick={() => navigate('/instructor/notifications')}
                 >
                     <Bell size={18} />
                     {session && pending > 0 && (

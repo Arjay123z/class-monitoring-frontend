@@ -15,9 +15,7 @@
 .login-seal {
   width: 80px;
   height: 80px;
-  border-radius: 50%;
-  background: var(--gold);
-  border: 4px solid #f1d27a;
+  object-fit: contain;
 }
 
 .login-brand h1 {
