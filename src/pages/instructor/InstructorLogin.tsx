@@ -46,7 +46,7 @@ function InstructorLogin() {
     return (
         <div className="login-page">
             <aside className="login-brand">
-                <div className="login-seal" />
+                <img className="login-seal" src="/seal.png" alt="MSU-Naawan seal" />
                 <h1>CBIT Lab Monitor</h1>
                 <p className="login-system">
                     Class Monitoring and Management System for the Computer Laboratory

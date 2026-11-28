@@ -1,10 +1,11 @@
 export type Session = {
     id: string
     name: string
-    type: 'Laboratory Activity' | 'Examination'
+    type: 'Laboratory Activity' | 'Laboratory Examination'
     status: 'Running' | 'Ended'
     className: string
     startedBy: string
+    instructorId: string
 }
 
 export const currentSession: Session = {
@@ -14,4 +15,5 @@ export const currentSession: Session = {
     status: 'Running',
     className: 'Class A',
     startedBy: 'Instructor A',
+    instructorId: 'INS-001',
 }

@@ -1,33 +1,45 @@
 .sidebar {
   width: 240px;
-  height: 100vh;
+  height: 100%;
+  overflow-y: auto;
   position: sticky;
   top: 0;
   background: var(--navy);
   color: #ffffff;
   display: flex;
   flex-direction: column;
-  padding: 16px 12px;
+  padding: 12px;
 }
 
 .sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-weight: 700;
   font-size: 16px;
-  padding: 8px 12px 20px;
+  padding: 4px 12px 14px;
+}
+
+.sidebar-seal {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   flex: 1;
+  min-height: 0;
 }
 
 .sidebar-link {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   color: #d6dbe5;
   text-decoration: none;
   border-radius: var(--radius);
@@ -47,5 +59,13 @@
 .sidebar-footer p {
   font-size: 12px;
   color: #9aa5b8;
-  padding: 8px 12px 0;
+  padding: 4px 12px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  flex-shrink: 0;
 }

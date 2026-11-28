@@ -28,3 +28,7 @@ export function addInstructor(
     instructors.push(newInstructor)
     return newInstructor
 }
+
+export function findInstructor(id: string | null): Instructor | undefined {
+    return instructors.find((i) => i.id === id)
+}

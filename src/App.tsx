@@ -4,6 +4,9 @@ import PlaceholderPage from "./components/PlaceholderPage";
 import InstructorLogin from "./pages/instructor/InstructorLogin";
 import Dashboard from "./pages/instructor/Dashboard";
 import ClassSelection from "./pages/instructor/ClassSelection";
+import Sessions from "./pages/instructor/Sessions";
+import Classes from "./pages/instructor/Classes";
+import StudentAccounts from "./pages/instructor/StudentAccounts";
 function App() {
   return (
     <Routes>
@@ -13,9 +16,9 @@ function App() {
       
        <Route element={<InstructorLayout />}>
           <Route path="/instructor/dashboard" element={<Dashboard />} />
-          <Route path="/instructor/classes" element={<PlaceholderPage title="Classes" />} />
-          <Route path="/instructor/sessions" element={<PlaceholderPage title="Sessions" />} />
-          <Route path="/instructor/students" element={<PlaceholderPage title="Student Accounts" />} />
+          <Route path="/instructor/classes" element={<Classes />} />
+          <Route path="/instructor/sessions" element={<Sessions />} />
+          <Route path="/instructor/students" element={<StudentAccounts />} />
           <Route path="/instructor/distribution" element={<PlaceholderPage title="Activity Distribution" />} />
           <Route path="/instructor/rules" element={<PlaceholderPage title="Application Rules" />} />
           <Route path="/instructor/notifications" element={<PlaceholderPage title="Notifications" />} />

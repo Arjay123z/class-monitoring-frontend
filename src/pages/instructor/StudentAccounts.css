@@ -1,0 +1,15 @@
+.stu-note {
+  margin: 0 0 12px;
+}
+
+.stu-success {
+  font-size: 12px;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.stu-cancel {
+  padding: 9px 16px;
+  font-size: 14px;
+  border-radius: 6px;
+}

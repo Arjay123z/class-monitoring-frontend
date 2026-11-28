@@ -1,10 +1,10 @@
 import WorkstationCard from "../../components/WorkstationCard";
-import { Bell, CirclePlay, Monitor, TriangleAlert } from "lucide-react";
+import { Monitor, TriangleAlert } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { notifications } from "../../data/notification";
 import { recentActivity } from "../../data/activity";
 import { workstations } from "../../data/workstations";
-import { currentSession } from "../../data/sessions";
+import { useSession } from "../../context/sessionContext";
 import './Dashboard.css'
 
 
@@ -14,49 +14,48 @@ function Dashboard() {
     const connected = workstations.filter((w) => w.status === 'connected').length
     const disconnected = total - connected
     const navigate = useNavigate()
+    const { session } = useSession()
     const pendingItems = notifications.filter((n) => n.status ==='pending')
     const pending = pendingItems.length
 
+    if (!session) {
+    return (
+      <div className="dash">
+        <h1 className="dash-title">Dashboard</h1>
+        <p className="dash-subtitle">No session is running.</p>
+        <div className="dash-card dash-empty">
+          <h2>No active session</h2>
+          <p className="dash-small">
+            Start a session to see your workstations here.
+          </p>
+          <button
+            type="button"
+            className="dash-start"
+            onClick={() => navigate('/instructor/sessions')}
+          >
+            Go to Sessions
+          </button>
+        </div>
+      </div>
+    )
+  }
+
     return (
         <div className="dash">
-            <div className="dash-topbar">
-                <div className="dash-topbar-left">
-                    <strong>{currentSession.name}</strong>
-                    <span className="dash-chip">
-                        <CirclePlay size={14} />
-                        {currentSession.type}
-                    </span>
-                    <span className="dash-topbar-text">
-                        {currentSession.className}. {currentSession.status}. Started by{' '}
-                        {currentSession.startedBy}
-                    </span>
-                </div>
-
-                <div className="dash-topbar-right">
-                    <span className="dash-ship">
-                        <Monitor size={14} />
-                        Monitoring active
-                    </span>
-                    <button type="button" className="dash-bell" aria-label="Notifications">
-                        <Bell size={18} />
-                        {pending > 0 && <span className="dash-bell-badge">{pending}</span>}
-                    </button>
-                </div>
-            </div>
             <h1 className="dash-title">Dashboard</h1>
-            <p className="dash-subtitle">{currentSession.className}. Your lab at a glance</p>
+            <p className="dash-subtitle">{session.className}. Your lab at a glance</p>
 
             <div className="dash-stats">
                 <div className="dash-card dash-session-card">
                     <p className="dash-label">Session</p>
-                    <h2>{currentSession.name}</h2>
+                    <h2>{session.name}</h2>
                     <p className="dash-small">
-                        Type: {currentSession.type}. Status: {currentSession.status}
+                        Type: {session.type}. Status: {session.status}
                     </p>
                 </div>
 
                 <div className="dash-card">
-                    <p className="dash-laber">
+                    <p className="dash-label">
                         <span className="dot dot-green" /> Connected
                     </p>
                     <p className="dash-number">
@@ -66,7 +65,7 @@ function Dashboard() {
                 </div>
 
                 <div className="dash-card">
-                    <p className="dash-labl">
+                    <p className="dash-label">
                         <span className="dot dot-gray" /> Disconnected
                     </p>
                     <p className="dash-number">

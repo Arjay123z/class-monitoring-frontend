@@ -1,0 +1,50 @@
+import { useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
+import { currentSession } from '../data/sessions'
+import type { Session } from '../data/sessions'
+import { findInstructor } from '../data/instructor'
+import { getSessionId } from '../services/sessions'
+import { SessionContext } from './sessionContext'
+import { useLab } from './labContext'
+
+export function SessionProvider({ children }: { children: ReactNode }) {
+    const [sessionsByInstructor, setSessionsByInstructor] = useState<
+        Record<string, Session | null>
+    >({ [currentSession.instructorId]: currentSession })
+    const { selectedClass } = useLab()
+
+    // Re-read the signed-in instructor when the route changes (login / sign out).
+    const { pathname } = useLocation()
+    const instructorId = useMemo(() => getSessionId(), [pathname])
+    const session = instructorId ? sessionsByInstructor[instructorId] ?? null : null
+
+    function startSession(name: string, type: Session['type']) {
+        if (!instructorId) return
+
+        const instructorName = findInstructor(instructorId)?.fullName ?? 'Unknown instructor'
+        setSessionsByInstructor((previous) => ({
+            ...previous,
+            [instructorId]: {
+                id: `SES-${Date.now()}`,
+                name,
+                type,
+                status: 'Running',
+                className: selectedClass?.name ?? 'No class selected',
+                startedBy: instructorName,
+                instructorId,
+            },
+        }))
+    }
+
+    function endSession() {
+        if (!instructorId) return
+        setSessionsByInstructor((previous) => ({ ...previous, [instructorId]: null }))
+    }
+
+    return (
+        <SessionContext.Provider value={{ session, startSession, endSession }}>
+            {children}
+        </SessionContext.Provider>
+    )
+}
