@@ -1,5 +1,8 @@
 import WorkstationCard from "../../components/WorkstationCard";
-import { Monitor, TriangleAlert } from "lucide-react";
+import { useState } from "react";
+import { CircleX, Monitor, TriangleAlert } from "lucide-react";
+import PreviewDialog from "../../components/PreviewDialog";
+import type { Workstation } from "../../data/workstations";
 import { useNavigate } from "react-router-dom";
 import { useConflicts } from "../../context/conflictContext";
 import { recentActivity } from "../../data/activity";
@@ -21,7 +24,19 @@ function Dashboard() {
         ? []
         : conflicts.filter((c) => c.status === 'pending')
     const pending = pendingItems.length
-
+    const [connectionLost, setConnectionLost] = useState(false)
+    const [openWs, setOpenWs] = useState<Workstation | null>(null)
+    const demo = (
+        <div className="dash-demo">
+            <span>Prototype demo controls:</span>
+            <button type="button" onClick={() => setConnectionLost(!connectionLost)}>
+                {connectionLost ? 'Restore connection' : 'Simulate connection loss'}
+            </button>
+            <button type="button" onClick={() => navigate('/instructor/signed-out')}>
+                Simulate inactivity sign-out
+            </button>
+        </div>
+    )
     if (!session) {
     return (
       <div className="dash">
@@ -43,6 +58,37 @@ function Dashboard() {
       </div>
     )
   }
+
+      if (connectionLost) {
+        const known = workstations.filter((w) => w.studentName)
+        return (
+            <div className="dash">
+                <div className="dash-lost" role="alert">
+                    <CircleX size={18} />
+                    <div>
+                        <strong>Connection to the server lost</strong>
+                        <p>
+                            Workstation status and previews may be out of date. Check the
+                            network connection. This page reconnects automatically.
+                        </p>
+                    </div>
+                </div>
+
+                <h1 className="dash-title">Dashboard</h1>
+                <p className="dash-subtitle">{session.className}. Your lab at a glance.</p>
+
+                <div className="dash-unknown-grid">
+                    {known.map((w) => (
+                        <WorkstationCard key={w.id} workstation={w} unknown />
+                    ))}
+                </div>
+                <p className="dash-small dash-lost-note">
+                    The dashboard never shows an old preview as if it were live.
+                </p>
+                {demo}
+            </div>
+        )
+    }
 
     return (
         <div className="dash">
@@ -101,7 +147,7 @@ function Dashboard() {
                                 {workstations
                                     .filter((w) => w.row === row)
                                     .map((w) => (
-                                        <WorkstationCard key={w.id} workstation={w} />
+                                        <WorkstationCard key={w.id} workstation={w} onOpen={setOpenWs} />
                                     ))}
                             </div>
                         </div>
@@ -114,8 +160,7 @@ function Dashboard() {
 
                             {pendingItems.length === 0 ? (
                                 <p className="dash-small">Nothing needs your attention.</p>
-                            ) : (
-                                                            pendingItems.map((c) => (
+                            ) : (pendingItems.map((c) => (
                                 <div key={c.id} className="dash-alert">
                                     <p className="dash-alert-title">
                                         <TriangleAlert size={16} /> Application Rule Conflict Detected
@@ -157,6 +202,12 @@ function Dashboard() {
                     </section>
                 </aside>
             </div>
+
+            {demo}
+
+            {openWs && (
+                <PreviewDialog workstation={openWs} onClose={() => setOpenWs(null)} />
+            )}
         </div>
     )
 }

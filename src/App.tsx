@@ -11,6 +11,7 @@ import ApplicationRules from "./pages/instructor/ApplicationRules";
 import Notifications from "./pages/instructor/Notifications";
 import Submissions from "./pages/instructor/Submissions";
 import EventRecords from "./pages/instructor/EventRecords";
+import SignedOut from "./pages/instructor/SignedOut";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
       <Route path="/" element={<Navigate to="/instructor/login" />} />
       <Route path="/instructor/login" element={<InstructorLogin />} />
       <Route path="/instructor/select-class" element={<ClassSelection />} />
+      <Route path="/instructor/signed-out" element={<SignedOut />} />
 
       <Route element={<InstructorLayout />}>
         <Route path="/instructor/dashboard" element={<Dashboard />} />

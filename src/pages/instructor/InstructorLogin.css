@@ -164,3 +164,27 @@
     padding: 24px;
   }
 }
+
+.login-expired {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--orange-soft);
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-size: 12px;
+}
+
+.login-expired svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.login-expired strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 2px;
+}

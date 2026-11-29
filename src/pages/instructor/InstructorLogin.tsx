@@ -4,6 +4,8 @@ import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CircleX} from 'lucide-react'
 import { instructors } from '../../data/instructor'
+import { useLocation } from "react-router-dom";
+import { TriangleAlert } from "lucide-react";
 import './InstructorLogin.css'
 
 
@@ -14,6 +16,9 @@ function InstructorLogin() {
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
     const [error, setError] = useState<LoginError | null>(null)
+    const location = useLocation();
+    const expired =
+      (location.state as { expired?: boolean } | null)?.expired === true;
 
     function handleSubmit(event: FormEvent) {
         event.preventDefault()
@@ -71,6 +76,19 @@ function InstructorLogin() {
       <main className="login-main">
         <form className="login-card" onSubmit={handleSubmit}>
           <h2>Instructor sign in</h2>
+
+          {expired && (
+          <div className="login-expired">
+            <TriangleAlert size={16} />
+            <div>
+              <strong>Signed out</strong>
+              <p>
+                You were signed out because you were inactive. Your running
+                session continues. Sign in again to return.
+              </p>
+            </div>
+          </div>
+        )}
 
           <label htmlFor="username">Username</label>
           <input

@@ -3,11 +3,20 @@ import { Outlet } from 'react-router-dom'
 import { Menu } from 'lucide-react'
 import TopBar from './TopBar'
 import Sidebar from './Sidebar'
+import { useCallback } from "react";
+import { useNavigate } from "react-router-dom";
+import { INACTIVITY_MS, useInactivity } from "../hooks/useInactivity";
 import './InstructorLayout.css'
+
 
 function InstructorLayout() {
     const[menuOpen, setMenuOpen] = useState(false)
-
+    const navigate = useNavigate();
+    const handleIdle = useCallback(
+        () => navigate("/instructor/signed-out"),
+        [navigate],
+  );
+  useInactivity(INACTIVITY_MS, handleIdle);
     return (
         <div className='layout'>
             <header className='mobile-bar'>
