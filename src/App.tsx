@@ -1,6 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import InstructorLayout from "./components/InstructorLayout";
-import PlaceholderPage from "./components/PlaceholderPage";
 import InstructorLogin from "./pages/instructor/InstructorLogin";
 import Dashboard from "./pages/instructor/Dashboard";
 import ClassSelection from "./pages/instructor/ClassSelection";
@@ -11,6 +10,7 @@ import ActivityDistribution from "./pages/instructor/ActivityDistribution";
 import ApplicationRules from "./pages/instructor/ApplicationRules";
 import Notifications from "./pages/instructor/Notifications";
 import Submissions from "./pages/instructor/Submissions";
+import EventRecords from "./pages/instructor/EventRecords";
 
 function App() {
   return (
@@ -28,7 +28,7 @@ function App() {
         <Route path="/instructor/rules" element={<ApplicationRules />} />
         <Route path="/instructor/notifications" element={<Notifications />} />
         <Route path="/instructor/submissions" element={<Submissions />} />
-        <Route path="/instructor/events" element={<PlaceholderPage title="Event Records" />} />
+        <Route path="/instructor/events" element={<EventRecords />} />
       </Route>
     </Routes>
   );
