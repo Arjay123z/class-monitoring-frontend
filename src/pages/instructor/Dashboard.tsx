@@ -1,7 +1,7 @@
 import WorkstationCard from "../../components/WorkstationCard";
 import { Monitor, TriangleAlert } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { notifications } from "../../data/notification";
+import { useConflicts } from "../../context/conflictContext";
 import { recentActivity } from "../../data/activity";
 import { workstations } from "../../data/workstations";
 import { useSession } from "../../context/sessionContext";
@@ -15,7 +15,11 @@ function Dashboard() {
     const disconnected = total - connected
     const navigate = useNavigate()
     const { session } = useSession()
-    const pendingItems = notifications.filter((n) => n.status ==='pending')
+    const { conflicts } = useConflicts()
+    const isExam = session?.type === 'Laboratory Examination'
+    const pendingItems = isExam
+        ? []
+        : conflicts.filter((c) => c.status === 'pending')
     const pending = pendingItems.length
 
     if (!session) {
@@ -108,15 +112,17 @@ function Dashboard() {
                     <section className="dash-card">
                         <h3>Needs attention ({pending})</h3>
 
-                        {pendingItems.length === 0 ? (
-                            <p className="dash-small">Nothing needs your attention.</p>
-                        ) : (
-                            pendingItems.map((n) => (
-                                <div key={n.id} className="dash-alert">
+                            {pendingItems.length === 0 ? (
+                                <p className="dash-small">Nothing needs your attention.</p>
+                            ) : (
+                                                            pendingItems.map((c) => (
+                                <div key={c.id} className="dash-alert">
                                     <p className="dash-alert-title">
-                                        <TriangleAlert size={16} /> {n.title}
+                                        <TriangleAlert size={16} /> Application Rule Conflict Detected
                                     </p>
-                                    <p className="dash-alert-detail">{n.detail}</p>
+                                    <p className="dash-alert-detail">
+                                        {c.workstation}, {c.student}, {c.application}, {c.time}
+                                    </p>
                                     <button
                                         type="button"
                                         className="dash-review"

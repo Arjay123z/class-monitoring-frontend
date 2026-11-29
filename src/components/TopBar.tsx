@@ -1,14 +1,18 @@
 import { Bell, CirclePlay, Monitor } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSession } from "../context/sessionContext";
-import { notifications } from "../data/notification";
+import { useConflicts } from "../context/conflictContext";
 import { useLab } from "../context/labContext";
 import './TopBar.css'
 
 function TopBar() {
     const { session } = useSession()
     const navigate = useNavigate() 
-    const pending = notifications.filter((n) => n.status === 'pending').length
+    const { conflicts } = useConflicts()
+    const pending =
+        session?.type === 'Laboratory Examination'
+            ? 0
+            : conflicts.filter((c) => c.status === 'pending').length
     const { selectedClass } = useLab()
 
     return (
