@@ -1,6 +1,8 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import InstructorLayout from "./components/InstructorLayout";
+import PlaceholderPage from "./components/PlaceholderPage";
 import InstructorLogin from "./pages/instructor/InstructorLogin";
+import InstructorRegister from "./pages/instructor/InstructorRegister";
 import Dashboard from "./pages/instructor/Dashboard";
 import ClassSelection from "./pages/instructor/ClassSelection";
 import Sessions from "./pages/instructor/Sessions";
@@ -12,7 +14,9 @@ import Notifications from "./pages/instructor/Notifications";
 import Submissions from "./pages/instructor/Submissions";
 import EventRecords from "./pages/instructor/EventRecords";
 import SignedOut from "./pages/instructor/SignedOut";
-import InstructorRegister from "./pages/instructor/InstructorRegister";
+import StudentLayout from "./components/student/StudentLayout";
+import StudentHome from "./pages/student/StudentHome";
+import StudentSignIn from "./pages/student/StudentSignIn";
 
 function App() {
   return (
@@ -22,7 +26,6 @@ function App() {
       <Route path="/instructor/register" element={<InstructorRegister />} />
       <Route path="/instructor/select-class" element={<ClassSelection />} />
       <Route path="/instructor/signed-out" element={<SignedOut />} />
-      
 
       <Route element={<InstructorLayout />}>
         <Route path="/instructor/dashboard" element={<Dashboard />} />
@@ -34,6 +37,14 @@ function App() {
         <Route path="/instructor/notifications" element={<Notifications />} />
         <Route path="/instructor/submissions" element={<Submissions />} />
         <Route path="/instructor/events" element={<EventRecords />} />
+      </Route>
+
+      <Route element={<StudentLayout />}>
+        <Route path="/student" element={<StudentHome />} />
+        <Route path="/student/sign-in" element={<StudentSignIn />} />
+        <Route path="/student/materials" element={<PlaceholderPage title="Materials" />} />
+        <Route path="/student/submit" element={<PlaceholderPage title="Submit your work" />} />
+        <Route path="/student/autosave" element={<PlaceholderPage title="Auto-save" />} />
       </Route>
     </Routes>
   );

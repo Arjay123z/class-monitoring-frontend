@@ -1,0 +1,1 @@
+export const THIS_WORKSTATION = 'PC-06'

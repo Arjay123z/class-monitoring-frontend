@@ -1,0 +1,112 @@
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { FileText, Monitor, MonitorOff, RefreshCw, Upload } from 'lucide-react'
+import { useSession } from '../../context/sessionContext'
+import { useStudent } from '../../context/studentContext'
+import { THIS_WORKSTATION } from '../../data/studentClient'
+import './StudentLayout.css'
+
+const links = [
+  { to: '/student/materials', label: 'Materials', icon: FileText },
+  { to: '/student/submit', label: 'Submit your work', icon: Upload },
+  { to: '/student/autosave', label: 'Auto-save', icon: RefreshCw },
+]
+
+function StudentLayout() {
+  const navigate = useNavigate()
+  const { session } = useSession()
+  const { student, signOut } = useStudent()
+
+  const monitoring = student !== null && session !== null
+
+  function handleSignOut() {
+    signOut()
+    navigate('/student')
+  }
+
+  return (
+    <div className="sc">
+      <header className="sc-top">
+        <span>
+          CBIT Computer Laboratory – Student Client ({THIS_WORKSTATION})
+        </span>
+        {monitoring ? (
+          <span className="sc-chip sc-chip-on">
+            <Monitor size={13} /> Monitoring active
+          </span>
+        ) : (
+          <span className="sc-chip sc-chip-off">
+            <MonitorOff size={13} /> Not monitoring
+          </span>
+        )}
+      </header>
+
+      <div className="sc-body">
+        <aside className="sc-side">
+          <div>
+            <img className="sc-seal" src="/seal.png" alt="MSU-Naawan seal" />
+            <h1>Computer Laboratory</h1>
+            <p>College of Business and Information Technology</p>
+
+            {student ? (
+              <>
+                <p className="sc-student-name">{student.name}</p>
+                <p className="sc-student-id">{student.id}</p>
+
+                <nav className="sc-nav">
+                  {links.map((link) => (
+                    <NavLink
+                      key={link.to}
+                      to={link.to}
+                      className={({ isActive }) =>
+                        isActive ? 'sc-link sc-link-on' : 'sc-link'
+                      }
+                    >
+                      <link.icon size={18} />
+                      {link.label}
+                    </NavLink>
+                  ))}
+                </nav>
+
+                <button
+                  type="button"
+                  className="sc-demo-link"
+                  onClick={() => navigate('/student/sign-in')}
+                >
+                  Prototype demo: try another student ID
+                </button>
+              </>
+            ) : (
+              <p>Sign in with your student ID when a session is active.</p>
+            )}
+          </div>
+
+          <div className="sc-bottom">
+            {student && (
+              <button
+                type="button"
+                className="sc-signout"
+                onClick={handleSignOut}
+              >
+                Sign out
+              </button>
+            )}
+            <button
+              type="button"
+              className="sc-demo-link sc-demo-bottom"
+              onClick={() => navigate('/instructor/dashboard')}
+            >
+              Prototype demo: back to instructor view
+            </button>
+            <p className="sc-help">Need help? Ask your instructor.</p>
+          </div>
+        </aside>
+
+        <main className="sc-main">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  )
+}
+
+export default StudentLayout
