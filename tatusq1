@@ -1,0 +1,13 @@
+  ci/add-github-actions[m
+  docs/deployment-section[m
+  feature/dockerize[m
+  feature/foundation[m
+  feature/instructor-core-screens[m
+  feature/instructor-distribution[m
+  feature/instructor-event-records[m
+* [32mfeature/instructor-register[m
+  feature/instructor-rules[m
+  feature/instructor-rules-notifications[m
+  feature/instructor-session-states[m
+  feature/instructor-submissions[m
+  main[m
