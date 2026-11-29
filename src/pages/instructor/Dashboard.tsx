@@ -35,6 +35,9 @@ function Dashboard() {
             <button type="button" onClick={() => navigate('/instructor/signed-out')}>
                 Simulate inactivity sign-out
             </button>
+            <button type="button" onClick={() => navigate('/student')}>
+                Open Student Client
+            </button>
         </div>
     )
     if (!session) {
@@ -55,6 +58,7 @@ function Dashboard() {
             Go to Sessions
           </button>
         </div>
+        {demo}
       </div>
     )
   }
