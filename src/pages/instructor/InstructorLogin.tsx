@@ -2,7 +2,7 @@ import { saveSessions } from '../../services/sessions'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { CircleX} from 'lucide-react'
+import { CircleX, CircleCheck } from 'lucide-react'
 import { instructors } from '../../data/instructor'
 import { useLocation } from "react-router-dom";
 import { TriangleAlert } from "lucide-react";
@@ -17,8 +17,12 @@ function InstructorLogin() {
     const [password, setPassword] = useState('')
     const [error, setError] = useState<LoginError | null>(null)
     const location = useLocation();
-    const expired =
-      (location.state as { expired?: boolean } | null)?.expired === true;
+    const state = location.state as {
+      expired?: boolean
+      registered?: boolean
+    } | null
+    const expired = state?.expired === true
+    const registered = state?.registered === true
 
     function handleSubmit(event: FormEvent) {
         event.preventDefault()
@@ -78,18 +82,29 @@ function InstructorLogin() {
           <h2>Instructor sign in</h2>
 
           {expired && (
-          <div className="login-expired">
-            <TriangleAlert size={16} />
-            <div>
-              <strong>Signed out</strong>
-              <p>
-                You were signed out because you were inactive. Your running
-                session continues. Sign in again to return.
-              </p>
+            <div className="login-expired">
+              <TriangleAlert size={16} />
+              <div>
+                <strong>Signed out</strong>
+                <p>
+                  You were signed out because you were inactive. Your running
+                  session continues. Sign in again to return.
+                </p>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
+          {registered && (
+            <div className="login-success">
+              <CircleCheck size={16} />
+              <div>
+                <strong>Account created</strong>
+                <p>Sign in with your new username and password.</p>
+              </div>
+            </div>
+          )}
+
+          <label htmlFor="username">Username</label>
           <label htmlFor="username">Username</label>
           <input
             id="username"
