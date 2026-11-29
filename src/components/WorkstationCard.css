@@ -106,6 +106,7 @@
 }
 
 .ws-preview {
+  display: block;
   position: relative;
   height: 84px;
   border-radius: 4px;
@@ -165,4 +166,41 @@
 
 .ws-conflict .ws-active {
   color: var(--orange);
+}
+
+.ws-preview-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 4px;
+}
+
+.ws-preview-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.ws-unknown-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ws-unknown-head span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ws-unknown-student {
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.ws-unknown-student span {
+  color: var(--text-muted);
+  margin-left: 4px;
 }

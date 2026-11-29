@@ -2,7 +2,11 @@ import { CircleCheck, MonitorOff, TriangleAlert } from 'lucide-react'
 import type { Workstation } from '../data/workstations'
 import './WorkstationCard.css'
 
-type Props = { workstation: Workstation }
+type Props = {
+  workstation: Workstation
+  unknown?: boolean
+  onOpen?: (workstation: Workstation) => void
+}
 
 function previewClass(app: string | null) {
   if (app === 'code.exe' || app === 'game.exe') return 'preview-dark'
@@ -10,7 +14,25 @@ function previewClass(app: string | null) {
   return 'preview-light'
 }
 
-function WorkstationCard({ workstation: w }: Props) {
+function WorkstationCard({ workstation: w, unknown = false, onOpen }: Props) {
+  if (unknown) {
+    return (
+      <div className="ws-card ws-unknown">
+        <div className="ws-unknown-head">
+          <strong>{w.id}</strong>
+          <span>Status unknown</span>
+        </div>
+        <p className="ws-unknown-student">
+          {w.studentName} <span>{w.studentNumber}</span>
+        </p>
+        <div className="ws-placeholder">
+          <MonitorOff size={18} />
+          <span>Preview unavailable</span>
+        </div>
+      </div>
+    )
+  }
+
   const disconnected = w.status === 'disconnected'
 
   let cardClass = 'ws-card ws-ok'
@@ -66,7 +88,14 @@ function WorkstationCard({ workstation: w }: Props) {
 
       {!disconnected && w.studentName && (
         <>
-          <div className={`ws-preview ${previewClass(w.activeApp)}`} />
+            <button
+              type="button"
+              className="ws-preview-btn"
+              aria-label={`Enlarge preview of ${w.id}`}
+              onClick={() => onOpen?.(w)}
+          >
+            <span className={`ws-preview ${previewClass(w.activeApp)}`} />
+          </button>
           <p className="ws-active">Active: {w.activeApp}</p>
         </>
       )}
