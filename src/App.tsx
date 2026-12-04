@@ -17,6 +17,8 @@ import SignedOut from "./pages/instructor/SignedOut";
 import StudentLayout from "./components/student/StudentLayout";
 import StudentHome from "./pages/student/StudentHome";
 import StudentSignIn from "./pages/student/StudentSignIn";
+import Materials from "./pages/student/Materials";
+import SubmitWork from "./pages/student/SubmitWork";
 
 function App() {
   return (
@@ -42,8 +44,8 @@ function App() {
       <Route element={<StudentLayout />}>
         <Route path="/student" element={<StudentHome />} />
         <Route path="/student/sign-in" element={<StudentSignIn />} />
-        <Route path="/student/materials" element={<PlaceholderPage title="Materials" />} />
-        <Route path="/student/submit" element={<PlaceholderPage title="Submit your work" />} />
+        <Route path="/student/materials" element={<Materials />} />
+        <Route path="/student/submit" element={<SubmitWork />} />
         <Route path="/student/autosave" element={<PlaceholderPage title="Auto-save" />} />
       </Route>
     </Routes>
