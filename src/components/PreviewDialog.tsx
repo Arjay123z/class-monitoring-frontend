@@ -52,7 +52,7 @@ function PreviewDialog({ workstation: w, onClose }: Props) {
 
         <div className="pd-screen">
           <div className="pd-window">
-            <div className="pd-window-bar">{w.activeApp}</div>
+            <div className="pd-window-bar">{w.activeApp ?? 'No application'}</div>
             <div className="pd-window-body">
               <span className="pd-dot" />
             </div>
