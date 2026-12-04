@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { FileText, Monitor, MonitorOff, RefreshCw, Upload } from 'lucide-react'
 import { useAutosave } from '../../context/autosaveContext'
 import { useSession } from '../../context/sessionContext'
@@ -17,6 +17,8 @@ const links = [
 
 function StudentLayout() {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const frozen = pathname === '/student/freeze'
   const { session } = useSession()
   const { student, signOut } = useStudent()
   const { files, syncAll } = useAutosave()
@@ -79,7 +81,9 @@ function StudentLayout() {
                       }
                     >
                       <link.icon size={18} />
-                      {link.label}
+                      {frozen && link.to === '/student/materials'
+                        ? 'Examination workspace'
+                        : link.label}
                     </NavLink>
                   ))}
                 </nav>
@@ -90,6 +94,13 @@ function StudentLayout() {
                   onClick={() => navigate('/student/sign-in')}
                 >
                   Prototype demo: try another student ID
+                </button>
+                <button
+                  type="button"
+                  className="sc-demo-link"
+                  onClick={() => navigate('/student/desktop')}
+                >
+                  Prototype demo: monitoring screens
                 </button>
               </>
             ) : (
