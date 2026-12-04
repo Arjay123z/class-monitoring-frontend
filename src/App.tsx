@@ -1,6 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import InstructorLayout from "./components/InstructorLayout";
-import PlaceholderPage from "./components/PlaceholderPage";
 import InstructorLogin from "./pages/instructor/InstructorLogin";
 import InstructorRegister from "./pages/instructor/InstructorRegister";
 import Dashboard from "./pages/instructor/Dashboard";
@@ -24,6 +23,8 @@ import WebsiteBlocked from './pages/student/WebsiteBlocked'
 import FreezeMode from './pages/student/FreezeMode'
 import ServerUnavailable from './pages/student/ServerUnavailable'
 import Reconnected from './pages/student/Reconnected'
+import Autosave from './pages/student/Autosave'
+import ExamWorkspace from './pages/student/ExamWorkspace'
 
 function App() {
   return (
@@ -55,7 +56,8 @@ function App() {
         <Route path="/student/sign-in" element={<StudentSignIn />} />
         <Route path="/student/materials" element={<Materials />} />
         <Route path="/student/submit" element={<SubmitWork />} />
-        <Route path="/student/autosave" element={<PlaceholderPage title="Auto-save" />} />
+        <Route path="/student/autosave" element={<Autosave />} />
+        <Route path="/student/exam" element={<ExamWorkspace />} />
         <Route path="/student/freeze" element={<FreezeMode />} />
         <Route path="/student/server-unavailable" element={<ServerUnavailable />} />
         <Route path="/student/reconnected" element={<Reconnected />} />
