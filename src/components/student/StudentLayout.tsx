@@ -18,7 +18,7 @@ const links = [
 function StudentLayout() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const frozen = pathname === '/student/freeze'
+  const frozen = pathname === '/student/freeze' || pathname === '/student/exam'
   const { session } = useSession()
   const { student, signOut } = useStudent()
   const { files, syncAll } = useAutosave()
@@ -72,20 +72,21 @@ function StudentLayout() {
                 <p className="sc-student-id">{student.id}</p>
 
                 <nav className="sc-nav">
-                  {links.map((link) => (
-                    <NavLink
-                      key={link.to}
-                      to={link.to}
-                      className={({ isActive }) =>
-                        isActive ? 'sc-link sc-link-on' : 'sc-link'
-                      }
-                    >
-                      <link.icon size={18} />
-                      {frozen && link.to === '/student/materials'
-                        ? 'Examination workspace'
-                        : link.label}
-                    </NavLink>
-                  ))}
+                  {links.map((link) => {
+                    const examLink = frozen && link.to === '/student/materials'
+                    return (
+                      <NavLink
+                        key={link.to}
+                        to={examLink ? '/student/exam' : link.to}
+                        className={({ isActive }) =>
+                          isActive ? 'sc-link sc-link-on' : 'sc-link'
+                        }
+                      >
+                        <link.icon size={18} />
+                        {examLink ? 'Examination workspace' : link.label}
+                      </NavLink>
+                    )
+                  })}
                 </nav>
 
                 <button
