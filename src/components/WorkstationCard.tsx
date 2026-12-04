@@ -94,9 +94,9 @@ function WorkstationCard({ workstation: w, unknown = false, onOpen }: Props) {
               aria-label={`Enlarge preview of ${w.id}`}
               onClick={() => onOpen?.(w)}
           >
-            <span className={`ws-preview ${previewClass(w.activeApp)}`} />
+            <span className={`ws-preview ${previewClass(w.activeApp ?? '')}`} />
           </button>
-          <p className="ws-active">Active: {w.activeApp}</p>
+          <p className="ws-active">Active: {w.activeApp ?? 'None'}</p>
         </>
       )}
     </div>
