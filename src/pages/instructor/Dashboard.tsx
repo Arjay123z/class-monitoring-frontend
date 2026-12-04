@@ -8,14 +8,29 @@ import { useConflicts } from "../../context/conflictContext";
 import { recentActivity } from "../../data/activity";
 import { workstations } from "../../data/workstations";
 import { useSession } from "../../context/sessionContext";
+import { useStudent } from "../../context/studentContext";
+import { THIS_WORKSTATION } from "../../data/studentClient";
 import './Dashboard.css'
 
 
 const rows = ['A', 'B', 'C', 'D'] as const
 function Dashboard() {
-    const total = workstations.length
-    const connected = workstations.filter((w) => w.status === 'connected').length
+    const { student } = useStudent()
+    const labWorkstations: Workstation[] = workstations.map((w) =>
+        w.id === THIS_WORKSTATION && student
+            ? {
+                ...w,
+                studentName: student.name,
+                studentNumber: student.id,
+                activeApp: 'winword.exe',
+            }
+            : w,
+    )
+
+    const total = labWorkstations.length
+    const connected = labWorkstations.filter((w) => w.status === 'connected').length
     const disconnected = total - connected
+
     const navigate = useNavigate()
     const { session } = useSession()
     const { conflicts } = useConflicts()
@@ -64,7 +79,7 @@ function Dashboard() {
   }
 
       if (connectionLost) {
-        const known = workstations.filter((w) => w.studentName)
+        const known = labWorkstations.filter((w) => w.studentName)
         return (
             <div className="dash">
                 <div className="dash-lost" role="alert">
@@ -148,7 +163,7 @@ function Dashboard() {
                         <div key={row}>
                             <p className="dash-row-label">Row {row}</p>
                             <div className="dash-row">
-                                {workstations
+                                {labWorkstations
                                     .filter((w) => w.row === row)
                                     .map((w) => (
                                         <WorkstationCard key={w.id} workstation={w} onOpen={setOpenWs} />
