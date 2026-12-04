@@ -1,8 +1,12 @@
+import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { FileText, Monitor, MonitorOff, RefreshCw, Upload } from 'lucide-react'
+import { useAutosave } from '../../context/autosaveContext'
 import { useSession } from '../../context/sessionContext'
 import { useStudent } from '../../context/studentContext'
 import { THIS_WORKSTATION } from '../../data/studentClient'
+import { isUnsynced } from '../../data/savedFiles'
+import SignOutDialog from './SignOutDialog'
 import './StudentLayout.css'
 
 const links = [
@@ -15,12 +19,25 @@ function StudentLayout() {
   const navigate = useNavigate()
   const { session } = useSession()
   const { student, signOut } = useStudent()
+  const { files, syncAll } = useAutosave()
+  const [confirming, setConfirming] = useState(false)
 
   const monitoring = student !== null && session !== null
+  const unsynced = student
+    ? files.filter((f) => f.studentId === student.id && isUnsynced(f))
+    : []
 
-  function handleSignOut() {
+  function finishSignOut(unsyncedCount: number) {
     signOut()
-    navigate('/student')
+    setConfirming(false)
+    navigate('/student', {
+      state: { signedOut: true, unsynced: unsyncedCount },
+    })
+  }
+
+  function handleSyncNow() {
+    if (student) syncAll(student.id)
+    finishSignOut(0)
   }
 
   return (
@@ -85,7 +102,7 @@ function StudentLayout() {
               <button
                 type="button"
                 className="sc-signout"
-                onClick={handleSignOut}
+                onClick={() => setConfirming(true)}
               >
                 Sign out
               </button>
@@ -105,6 +122,15 @@ function StudentLayout() {
           <Outlet />
         </main>
       </div>
+
+      {confirming && (
+        <SignOutDialog
+          files={unsynced}
+          onCancel={() => setConfirming(false)}
+          onSignOut={() => finishSignOut(unsynced.length)}
+          onSyncNow={handleSyncNow}
+        />
+      )}
     </div>
   )
 }

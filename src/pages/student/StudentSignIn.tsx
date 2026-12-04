@@ -1,15 +1,26 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { CircleX, TriangleAlert } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { CircleCheck, CircleX, TriangleAlert } from 'lucide-react'
 import { useStudent } from '../../context/studentContext'
 import './StudentPages.css'
 
+type SignedOutState = {
+  signedOut?: boolean
+  unsynced?: number
+} | null
+
 function StudentSignIn() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { signIn } = useStudent()
   const [studentId, setStudentId] = useState('')
   const [error, setError] = useState('')
+
+  const state = location.state as SignedOutState
+  const signedOut = state?.signedOut === true
+  const unsynced = state?.unsynced ?? 0
+  const one = unsynced === 1
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -33,20 +44,35 @@ function StudentSignIn() {
     <form className="sp-card" onSubmit={handleSubmit} noValidate>
       <h1>Sign in</h1>
 
-      <div className="sp-warn">
-        <TriangleAlert size={16} />
-        <div>
-          <strong>Monitoring starts when you sign in</strong>
-          <p>
-            While this session is active and you are signed in, your instructor
-            can see your screen preview and the applications you run.
-            Monitoring stops when you sign out or the session ends. Use this
-            computer according to your instructor’s instructions. Signing in
-            records which account is used on this computer. It does not
-            confirm who is using it.
-          </p>
+      {signedOut ? (
+        <div className="sp-msg sp-msg-ok">
+          <CircleCheck size={16} />
+          <div>
+            <strong>You signed out</strong>
+            <p>
+              You are signed out of this computer, and monitoring has stopped.{' '}
+              {unsynced > 0
+                ? `${one ? 'One file is' : `${unsynced} files are`} still waiting to sync. ${one ? 'It stays' : 'They stay'} on this computer, locked to your account, and the next student cannot open ${one ? 'it' : 'them'}. ${one ? 'It syncs' : 'They sync'} when you sign in again or the connection returns.`
+                : 'Sign in again to get your materials or to submit your work.'}
+            </p>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="sp-warn">
+          <TriangleAlert size={16} />
+          <div>
+            <strong>Monitoring starts when you sign in</strong>
+            <p>
+              While this session is active and you are signed in, your
+              instructor can see your screen preview and the applications you
+              run. Monitoring stops when you sign out or the session ends. Use
+              this computer according to your instructor’s instructions.
+              Signing in records which account is used on this computer. It
+              does not confirm who is using it.
+            </p>
+          </div>
+        </div>
+      )}
 
       <label htmlFor="studentId">Student ID</label>
       <input
@@ -68,13 +94,17 @@ function StudentSignIn() {
         Sign in
       </button>
 
-      <p className="sp-small">
-        You need to sign in to get your materials and to submit your work.
-      </p>
-      <p className="sp-small">
-        Files saved on this computer by another student stay private to that
-        student.
-      </p>
+      {!signedOut && (
+        <p className="sp-small">
+          You need to sign in to get your materials and to submit your work.
+        </p>
+      )}
+      {(!signedOut || unsynced > 0) && (
+        <p className="sp-small">
+          Files saved on this computer by another student stay private to that
+          student.
+        </p>
+      )}
     </form>
   )
 }

@@ -7,6 +7,7 @@ import { RulesProvider } from './context/RulesProvider'
 import { ConflictProvider } from './context/ConflictProvider'
 import { StudentProvider } from './context/StudentProvider'
 import { SubmissionProvider } from './context/SubmissionProvider'
+import { AutosaveProvider } from './context/AutosaveProvider'
 import './index.css'
 import App from './App'
 
@@ -19,7 +20,9 @@ createRoot(document.getElementById('root')!).render(
                         <SessionProvider>
                             <StudentProvider>
                                 <SubmissionProvider>
-                                    <App />
+                                    <AutosaveProvider>
+                                        <App />
+                                    </AutosaveProvider>
                                 </SubmissionProvider>
                             </StudentProvider>
                         </SessionProvider>
