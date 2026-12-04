@@ -19,6 +19,11 @@ import StudentHome from "./pages/student/StudentHome";
 import StudentSignIn from "./pages/student/StudentSignIn";
 import Materials from "./pages/student/Materials";
 import SubmitWork from "./pages/student/SubmitWork";
+import StudentDesktop from './pages/student/StudentDesktop'
+import WebsiteBlocked from './pages/student/WebsiteBlocked'
+import FreezeMode from './pages/student/FreezeMode'
+import ServerUnavailable from './pages/student/ServerUnavailable'
+import Reconnected from './pages/student/Reconnected'
 
 function App() {
   return (
@@ -28,6 +33,7 @@ function App() {
       <Route path="/instructor/register" element={<InstructorRegister />} />
       <Route path="/instructor/select-class" element={<ClassSelection />} />
       <Route path="/instructor/signed-out" element={<SignedOut />} />
+      
 
       <Route element={<InstructorLayout />}>
         <Route path="/instructor/dashboard" element={<Dashboard />} />
@@ -41,12 +47,18 @@ function App() {
         <Route path="/instructor/events" element={<EventRecords />} />
       </Route>
 
+      <Route path="/student/desktop" element={<StudentDesktop />} />
+      <Route path="/student/website-blocked" element={<WebsiteBlocked />} />
+
       <Route element={<StudentLayout />}>
         <Route path="/student" element={<StudentHome />} />
         <Route path="/student/sign-in" element={<StudentSignIn />} />
         <Route path="/student/materials" element={<Materials />} />
         <Route path="/student/submit" element={<SubmitWork />} />
         <Route path="/student/autosave" element={<PlaceholderPage title="Auto-save" />} />
+        <Route path="/student/freeze" element={<FreezeMode />} />
+        <Route path="/student/server-unavailable" element={<ServerUnavailable />} />
+        <Route path="/student/reconnected" element={<Reconnected />} />
       </Route>
     </Routes>
   );
