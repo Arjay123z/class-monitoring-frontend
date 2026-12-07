@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo,} from 'react'
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { currentSession } from '../data/sessions'
@@ -7,17 +7,20 @@ import { findInstructor } from '../data/instructor'
 import { getSessionId } from '../services/sessions'
 import { SessionContext } from './sessionContext'
 import { useLab } from './labContext'
+import { usePersistentState } from '../hooks/usePersistentState'
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-    const [sessionsByInstructor, setSessionsByInstructor] = useState<
+    const [sessionsByInstructor, setSessionsByInstructor] = usePersistentState<
         Record<string, Session | null>
-    >({ [currentSession.instructorId]: currentSession })
+    >('sessions', { [currentSession.instructorId]: currentSession })
     const { selectedClass } = useLab()
 
     // Re-read the signed-in instructor when the route changes (login / sign out).
     const { pathname } = useLocation()
     const instructorId = useMemo(() => getSessionId(), [pathname])
-    const session = instructorId ? sessionsByInstructor[instructorId] ?? null : null
+        const session = instructorId
+        ? sessionsByInstructor[instructorId] ?? null
+        : Object.values(sessionsByInstructor).find((s) => s !== null) ?? null
 
     function startSession(name: string, type: Session['type']) {
         if (!instructorId) return
