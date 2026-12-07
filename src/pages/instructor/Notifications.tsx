@@ -38,20 +38,19 @@ function Notifications() {
   }
 
   function renderNote(c: Conflict) {
-    if (c.response === 'closure') {
-      return (
-        <div className="nt-note nt-note-warn">
-          <TriangleAlert size={16} />
-          <div>
-            <strong>Requested</strong>
-            <p>
-              Waiting for the result from {c.workstation}. “Closed” appears only
-              after the workstation reports it.
-            </p>
+          if (c.result === 'closed') {
+        return (
+          <div className="nt-note nt-note-blue">
+            <CircleCheck size={16} />
+            <div>
+              <strong>Application closed successfully</strong>
+              <p>
+                {c.workstation} reported that {c.application} was closed.
+              </p>
+            </div>
           </div>
-        </div>
-      )
-    }
+        )
+      }
     if (c.response === 'warned') {
       return (
         <div className="nt-note nt-note-blue">

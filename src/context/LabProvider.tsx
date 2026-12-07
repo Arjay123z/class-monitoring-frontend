@@ -9,11 +9,12 @@ import { initialEnrollments } from "../data/enrollments";
 import type { Enrollment } from "../data/enrollments";
 import { getSessionId } from "../services/sessions";
 import { LabContext } from "./labContext";
+import { usePersistentState } from "../hooks/usePersistentState";
 
 export function LabProvider({ children}: {children: ReactNode}) {
-    const [classes, setClasses] = useState<ClassItem[]>(initialClasses)
-      const [students, setStudents] = useState<Student[]>(initialStudents)
-    const [enrollments, setEnrollments] = useState<Enrollment[]>(initialEnrollments)
+    const [classes, setClasses] = usePersistentState<ClassItem[]>('classes', initialClasses)
+    const [students, setStudents] = usePersistentState<Student[]>('students', initialStudents)
+    const [enrollments, setEnrollments] = usePersistentState<Enrollment[]>('enrollments', initialEnrollments)
     const [selectedClassId, setSelectedClassId] = useState<string | null>('CLS-001',)
     
 

@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { useLab } from './labContext'
 import { useSession } from './sessionContext'
@@ -6,12 +5,12 @@ import { StudentContext } from './studentContext'
 import { workstations } from '../data/workstations'
 import { THIS_WORKSTATION } from '../data/studentClient'
 import type { Student } from '../data/students'
+import { usePersistentState } from '../hooks/usePersistentState'
 
 export function StudentProvider({ children }: { children: ReactNode }) {
   const { students, enrollments, classes } = useLab()
   const { session } = useSession()
-  const [student, setStudent] = useState<Student | null>(null)
-
+    const [student, setStudent] = usePersistentState<Student | null>('student', null)
   function signIn(rawId: string): string | null {
     const id = rawId.trim().toUpperCase()
     const found = students.find((s) => s.id === id)

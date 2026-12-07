@@ -11,8 +11,9 @@ export type Conflict = {
   time: string
   status: ConflictStatus
   response: ConflictResponse | null
+  warningSeen?: boolean
+  result?: 'closed'
 }
-
 export const initialConflicts: Conflict[] = [
   {
     id: 'CF-001',

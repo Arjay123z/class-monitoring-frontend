@@ -11,6 +11,7 @@ import { useSession } from "../../context/sessionContext";
 import { useStudent } from "../../context/studentContext";
 import { THIS_WORKSTATION } from "../../data/studentClient";
 import './Dashboard.css'
+import { resetDemoData } from "../../utils/resetDemo";
 
 
 const rows = ['A', 'B', 'C', 'D'] as const
@@ -52,6 +53,9 @@ function Dashboard() {
             </button>
             <button type="button" onClick={() => navigate('/student')}>
                 Open Student Client
+            </button>
+                        <button type="button" onClick={resetDemoData}>
+                Reset demo data
             </button>
         </div>
     )
