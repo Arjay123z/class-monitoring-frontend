@@ -29,8 +29,13 @@ function Notifications() {
 
   const isExam = session?.type === 'Laboratory Examination'
 
+  const ordered = [...conflicts].reverse()
+
   const selected =
-    conflicts.find((c) => c.id === pickedId) ?? conflicts[0] ?? null
+    ordered.find((c) => c.id === pickedId) ??
+    ordered.find((c) => c.status === 'pending') ??
+    ordered[0] ??
+    null
 
   function handleRespond(response: ConflictResponse) {
     if (!selected) return
@@ -38,7 +43,8 @@ function Notifications() {
   }
 
   function renderNote(c: Conflict) {
-          if (c.result === 'closed') {
+    if (c.response === 'closure') {
+      if (c.result === 'closed') {
         return (
           <div className="nt-note nt-note-blue">
             <CircleCheck size={16} />
@@ -51,6 +57,19 @@ function Notifications() {
           </div>
         )
       }
+      return (
+        <div className="nt-note nt-note-warn">
+          <TriangleAlert size={16} />
+          <div>
+            <strong>Requested</strong>
+            <p>
+              Waiting for the result from {c.workstation}. “Closed” appears only
+              after the workstation reports it.
+            </p>
+          </div>
+        </div>
+      )
+    }
     if (c.response === 'warned') {
       return (
         <div className="nt-note nt-note-blue">
@@ -129,7 +148,7 @@ function Notifications() {
       <div className="nt-layout">
         <section className="nt-card">
           <h2 className="nt-card-title">Notifications</h2>
-          {conflicts.map((c) => (
+          {ordered.map((c) => (
             <button
               key={c.id}
               type="button"
