@@ -12,28 +12,50 @@ import { useStudent } from "../../context/studentContext";
 import { THIS_WORKSTATION } from "../../data/studentClient";
 import './Dashboard.css'
 import { resetDemoData } from "../../utils/resetDemo";
+import { useLab } from "../../context/labContext";
 
 
 const rows = ['A', 'B', 'C', 'D'] as const
 function Dashboard() {
     const { student } = useStudent()
-    const labWorkstations: Workstation[] = workstations.map((w) =>
-        w.id === THIS_WORKSTATION && student
-            ? {
-                ...w,
-                studentName: student.name,
-                studentNumber: student.id,
-                activeApp: 'winword.exe',
-            }
-            : w,
-    )
+    const { session } = useSession()
+    const { classes, enrollments } = useLab()
+    const classItem = classes.find((c) => c.name === session?.className)
+    const labWorkstations: Workstation[] = workstations
+        .map((w) => {
+            // Only students enrolled in the session's class are shown.
+            const enrolled =
+                classItem !== undefined &&
+                enrollments.some(
+                    (e) =>
+                        e.classId === classItem.id && e.studentId === w.studentNumber,
+                )
+            return w.studentNumber && !enrolled
+                ? {
+                    ...w,
+                    studentName: null,
+                    studentNumber: null,
+                    activeApp: null,
+                    ruleConflict: false,
+                }
+                : w
+        })
+        .map((w) =>
+            w.id === THIS_WORKSTATION && student
+                ? {
+                    ...w,
+                    studentName: student.name,
+                    studentNumber: student.id,
+                    activeApp: 'winword.exe',
+                }
+                : w,
+        )
 
     const total = labWorkstations.length
     const connected = labWorkstations.filter((w) => w.status === 'connected').length
     const disconnected = total - connected
 
     const navigate = useNavigate()
-    const { session } = useSession()
     const { conflicts } = useConflicts()
     const isExam = session?.type === 'Laboratory Examination'
     const pendingItems = isExam
