@@ -20,6 +20,7 @@ export function LabProvider({ children}: {children: ReactNode}) {
 
     // Re-read the signed-in instructor when the route changes (login / sign out).
     const { pathname } = useLocation()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     const instructorId = useMemo(() => getSessionId(), [pathname])
     const selectedClass =
         classes.find(

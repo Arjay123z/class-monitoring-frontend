@@ -61,6 +61,17 @@ You can also create a new instructor account from "Create an instructor account"
 | `SAMPLE-0007` | Not enrolled in Class A (enrolled in Class B).         |
 | `SAMPLE-0099` | Not recognized.                                        |
 
+### Live demo with two tabs
+
+Data is saved in the browser (localStorage), so a refresh keeps your changes, and two tabs in the same browser stay in sync.
+
+1. Tab 1: sign in as the instructor and start a Laboratory Activity session for Class A.
+2. Tab 2: open `/student` and sign in as `SAMPLE-0013`. Tab 1 shows Student M on PC-06 right away.
+3. In tab 2, open "Prototype demo: monitoring screens" and click the Game icon (`game.exe`). It is on the activity blocklist, so tab 1 gets a new notification.
+4. In tab 1, open Notifications and choose a response. Issue Warning shows a popup on the student screen. Request Application Closure closes the window and shows "Application closed successfully".
+5. In a Laboratory Examination session, clicking Game shows "Not allowed during this examination" and the instructor gets no notification, as the rules require.
+6. Click "Reset demo data" on the Dashboard to return everything to the mock data.
+
 ## Screens
 
 Instructor: Login, Register, Class Selection, Dashboard (with connection-lost view and enlarged preview), Classes, Sessions, Student Accounts, Activity Distribution, Application Rules, Notifications, Submissions, Event Records, Signed Out (inactivity).
@@ -102,7 +113,7 @@ All data lives in memory and is defined in `src/data/`. Reloading the page reset
 ## Limits of this prototype
 
 - Frontend only: no server, database or real monitoring. All workstation activity is mock data.
-- Student sign-in, sessions and conflicts are simulated in the browser and reset on reload.
+- Student sign-in, sessions and conflicts are simulated in the browser and saved in localStorage. Use Reset demo data to start over.
 - Files shown in Auto-save, Materials and Submissions are samples. Downloads are generated in the browser.
 - The backend and real-time monitoring are planned for the next phase.
 
