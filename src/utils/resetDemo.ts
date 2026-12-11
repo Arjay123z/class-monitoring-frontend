@@ -1,4 +1,5 @@
 import { STORAGE_PREFIX } from '../hooks/usePersistentState'
+import { clearSession } from '../services/sessions'
 
 export function resetDemoData() {
   try {
@@ -8,5 +9,6 @@ export function resetDemoData() {
   } catch {
     // storage blocked: ignore
   }
-  window.location.reload()
+  clearSession()
+  window.location.assign('/instructor/login')
 }
