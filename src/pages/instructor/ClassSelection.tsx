@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { BookOpen } from "lucide-react";
 import { getSessionId } from "../../services/sessions";
 import { useLab } from "../../context/labContext";
+import { useSession } from "../../context/sessionContext";
 import './InstructorLogin.css'
 import './ClassSelection.css'
 
@@ -10,6 +11,7 @@ function ClassSelection() {
     const navigate = useNavigate()
     const instructorId = getSessionId()
     const { classes, enrollments, selectClass } = useLab()
+    const { session } = useSession()
     const items = classes.filter((c) => c.instructorId === instructorId)
 
     function countFor(classId: string) {
@@ -49,24 +51,33 @@ function ClassSelection() {
                     own classes.
                 </p>
 
-                {items.map((c) =>(
-                    <div key={c.id} className="class-row">
-                        <div>
-                            <strong>{c.name}</strong>
-                            <p>{countFor(c.id)} students enrolled</p>
+                {items.map((c) => {
+                    const blocked = session !== null && session.className !== c.name
+                    return (
+                        <div key={c.id} className="class-row">
+                            <div>
+                                <strong>{c.name}</strong>
+                                <p>
+                                    {countFor(c.id)} students enrolled
+                                    {blocked
+                                        ? `. A session is running for ${session?.className}. End it to open this class.`
+                                        : ''}
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                className="class-open"
+                                disabled={blocked}
+                                onClick={() => {
+                                    selectClass(c.id)
+                                    navigate('/instructor/dashboard')
+                                }}
+                            >
+                                Open
+                            </button>
                         </div>
-                        <button
-                            type="button"
-                            className="class-open"
-                            onClick={() => {
-                                selectClass(c.id)
-                                navigate('/instructor/dashboard')
-                            }}
-                        >
-                            Open
-                        </button>
-                    </div>
-                ))}
+                    )
+                })}
             </>
         )
     }

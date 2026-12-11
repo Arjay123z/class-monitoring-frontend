@@ -54,3 +54,8 @@
     align-self: flex-start;
     padding: 0;
 }
+
+.class-open:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
