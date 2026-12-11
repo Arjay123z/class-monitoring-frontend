@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 
 // Change the version when the shape of the saved data changes.
-export const STORAGE_PREFIX = 'cbit-lab-v1:'
+export const STORAGE_PREFIX = 'cbit-lab-v2:'
 
 function read<T>(key: string, fallback: T): T {
   try {
