@@ -175,3 +175,72 @@
 .sc-demo-bottom {
   margin: 0 0 14px;
 }
+
+@media (max-width: 800px) {
+  .sc-side {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .sc-side h1 {
+    margin-bottom: 6px;
+  }
+
+  .sc-side h1 + p {
+    display: none;
+  }
+
+  .sc-side .sc-student-name {
+    margin: 6px 0 0;
+  }
+
+  .sc-side .sc-student-id {
+    margin-bottom: 10px;
+  }
+
+  .sc-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .sc-link {
+    padding: 8px 10px;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 6px;
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .sc-link-on {
+    border-bottom-color: #c49a3a;
+  }
+
+  .sc-demo-link {
+    display: inline-block;
+    margin: 8px 12px 0 0;
+  }
+
+  .sc-bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+
+  .sc-signout,
+  .sc-demo-bottom,
+  .sc-side .sc-help {
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .sc-top {
+    height: auto;
+    min-height: 38px;
+    padding: 6px 12px;
+    gap: 8px;
+  }
+}
