@@ -69,3 +69,13 @@
   margin-top: auto;
   flex-shrink: 0;
 }
+
+button.sidebar-link {
+    width: 100%;
+    background: none;
+    border: 0;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    text-align: left;
+}
