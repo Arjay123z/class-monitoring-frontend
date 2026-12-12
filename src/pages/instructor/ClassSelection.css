@@ -12,7 +12,7 @@
     padding: 10px 12px;
     border: 1px solid var(--border);
     border-radius: 6px;
-    margin: 12px;
+    margin: 0 0 12px;
 }
 
 .class-row {
@@ -58,4 +58,42 @@
 .class-open:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.class-picked {
+    background: #1b3a6b;
+}
+
+.class-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.class-create-btn,
+.class-continue {
+    flex: 1;
+    height: 38px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.class-create-btn {
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid #7a869a;
+}
+
+.class-continue {
+    background: var(--blue);
+    color: #ffffff;
+    border: none;
+}
+
+.class-continue:disabled {
+    background: #dfe3ea;
+    color: #8a93a3;
+    cursor: not-allowed;
 }

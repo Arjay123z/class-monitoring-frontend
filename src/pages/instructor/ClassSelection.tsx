@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { BookOpen } from "lucide-react";
 import { getSessionId } from "../../services/sessions";
@@ -13,6 +13,7 @@ function ClassSelection() {
     const { classes, enrollments, selectClass } = useLab()
     const { session } = useSession()
     const items = classes.filter((c) => c.instructorId === instructorId)
+    const [picked, setPicked] = useState<string | null>(null)
 
     function countFor(classId: string) {
         return enrollments.filter((e) => e.classId === classId).length
@@ -43,7 +44,7 @@ function ClassSelection() {
                 </>
             )
         }
-            return(
+        return (
             <>
                 <h2>Select a class</h2>
                 <p className="class-intro">
@@ -66,18 +67,41 @@ function ClassSelection() {
                             </div>
                             <button
                                 type="button"
-                                className="class-open"
+                                className={picked === c.id ? 'class-open class-picked' : 'class-open'}
                                 disabled={blocked}
-                                onClick={() => {
-                                    selectClass(c.id)
-                                    navigate('/instructor/dashboard')
-                                }}
+                                onClick={() => setPicked(c.id)}
                             >
-                                Open
+                                {picked === c.id ? 'Selected' : 'Select'}
                             </button>
                         </div>
                     )
                 })}
+
+                <div className="class-actions">
+                    <button
+                        type="button"
+                        className="class-create-btn"
+                        onClick={() => navigate('/instructor/classes')}
+                    >
+                        Create class
+                    </button>
+                    <button
+                        type="button"
+                        className="class-continue"
+                        disabled={picked === null}
+                        onClick={() => {
+                            if (picked === null) return
+                            selectClass(picked)
+                            navigate('/instructor/dashboard')
+                        }}
+                    >
+                        Continue to dashboard
+                    </button>
+                </div>
+                <p className="class-hint">
+                    Select a class, then continue to the dashboard. You can also
+                    create a new class here.
+                </p>
             </>
         )
     }
