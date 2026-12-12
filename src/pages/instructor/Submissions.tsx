@@ -1,13 +1,12 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { CircleCheck, Clock, Info } from 'lucide-react'
+import { CircleCheck, Clock, Info, Inbox } from 'lucide-react'
 import { useSession } from '../../context/sessionContext'
 import { initialSubmissions } from '../../data/submissions'
 import type { SubmittedFile } from '../../data/submissions'
+import EmptyState from '../../components/EmptyState'
 import './Submissions.css'
 
 function Submissions() {
-  const navigate = useNavigate()
   const { session } = useSession()
   const [rows] = useState(initialSubmissions)
   const [notice, setNotice] = useState('')
@@ -30,26 +29,21 @@ function Submissions() {
     setNotice(`Downloaded ${file.name}.`)
   }
 
-  if (!session) {
-    return (
-      <div className="sb">
-        <h1>Submissions</h1>
-        <p className="sb-subtitle">No session is running.</p>
-        <div className="sb-empty">
-          <Info size={32} />
-          <h2>No active session</h2>
-          <p>Start a session to see student submissions here.</p>
-          <button
-            type="button"
-            className="sb-btn"
-            onClick={() => navigate('/instructor/sessions')}
-          >
-            Go to Sessions
-          </button>
-        </div>
-      </div>
-    )
-  }
+if (!session) {
+  return (
+    <div className="sb">
+      <h1>Submissions</h1>
+      <p className="sb-subtitle">
+        Files students submitted in a session, organized by student.
+      </p>
+      <EmptyState
+        icon={<Inbox size={28} />}
+        title="No submissions to show"
+        text="Submissions are collected per session. Start a session, or choose an earlier one in Event Records."
+      />
+    </div>
+  )
+}
 
   const notSubmitted = rows.filter((r) => r.files.length === 0)
 

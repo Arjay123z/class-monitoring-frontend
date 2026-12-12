@@ -1,0 +1,42 @@
+.es {
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.es-icon {
+  color: var(--text-muted);
+}
+
+.es h2 {
+  font-size: 14px;
+}
+
+.es p {
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.es-button {
+  margin-top: 6px;
+  background: var(--blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.es-button:hover {
+  background: #234d91;
+}

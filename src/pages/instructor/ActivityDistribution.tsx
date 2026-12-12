@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
-import { CircleCheck, CircleX, Clock, Info } from 'lucide-react'
+import { CircleCheck, CircleX, Clock, Info, Send } from 'lucide-react'
+import EmptyState from '../../components/EmptyState'
 import { useSession } from '../../context/sessionContext'
 import { workstations } from '../../data/workstations'
 import { initialDeliveryRows } from '../../data/distribution'
@@ -107,7 +108,23 @@ function ActivityDistribution() {
     setFileNames([])
     setFileKey((k) => k + 1)
   }
-
+  
+  if (!session) {
+    return (
+      <div className="ad">
+        <h1>Activity Distribution</h1>
+        <p className="ad-subtitle">
+          Send instructions and files to workstations over the local network.
+        </p>
+        <EmptyState
+          icon={<Send size={28} />}
+          title="No session is running"
+          text="Materials are sent to workstations with a signed-in student during a session. Start a session first."
+        />
+      </div>
+    )
+  }
+  
   return (
     <div className="ad">
       <h1>Activity Distribution</h1>
