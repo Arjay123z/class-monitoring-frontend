@@ -13,7 +13,6 @@ type Props = {
 type TableProps = {
   head: string
   items: string[]
-  ruleText: string
   locked: boolean
   emptyText: string
   onRemove: (item: string) => void
@@ -22,21 +21,20 @@ type TableProps = {
 const APP_PATTERN = /^[a-z0-9_.-]+\.[a-z0-9]+$/
 const SITE_PATTERN = /^([a-z0-9-]+\.)+[a-z]{2,}$/
 
-function RuleTable({ head, items, ruleText, locked, emptyText, onRemove }: TableProps) {
+function RuleTable({ head, items, locked, emptyText, onRemove }: TableProps) {
   return (
     <div className="ar-table-wrap">
       <table className="ar-table">
         <thead>
           <tr>
             <th>{head}</th>
-            <th>Rule</th>
             <th />
           </tr>
         </thead>
         <tbody>
           {items.length === 0 ? (
             <tr>
-              <td colSpan={3} className="ar-empty">
+              <td colSpan={2} className="ar-empty">
                 {emptyText}
               </td>
             </tr>
@@ -44,7 +42,6 @@ function RuleTable({ head, items, ruleText, locked, emptyText, onRemove }: Table
             items.map((item) => (
               <tr key={item}>
                 <td>{item}</td>
-                <td>{ruleText}</td>
                 <td>
                   <button
                     type="button"
@@ -76,7 +73,6 @@ function RulesEditor({ ruleKey, locked, onSaved }: Props) {
   const [saveError, setSaveError] = useState('')
 
   const isExam = ruleKey === 'examination'
-  const ruleText = mode === 'blocklist' ? 'Not allowed' : 'Allowed'
 
   const modeOptions: { value: RuleMode; label: string; text: string }[] = isExam
     ? [
@@ -222,7 +218,6 @@ function RulesEditor({ ruleKey, locked, onSaved }: Props) {
       <RuleTable
         head="Application"
         items={apps}
-        ruleText={ruleText}
         locked={locked}
         emptyText="No applications yet."
         onRemove={(item) => setApps(apps.filter((a) => a !== item))}
@@ -266,7 +261,6 @@ function RulesEditor({ ruleKey, locked, onSaved }: Props) {
       <RuleTable
         head="Website"
         items={websites}
-        ruleText={ruleText}
         locked={locked}
         emptyText="No websites yet."
         onRemove={(item) => setWebsites(websites.filter((w) => w !== item))}
@@ -275,7 +269,7 @@ function RulesEditor({ ruleKey, locked, onSaved }: Props) {
       {saveError && <p className="ar-error ar-save-error">{saveError}</p>}
 
       <button type="submit" className="ar-primary" disabled={locked}>
-        Save Rules
+        Save rules
       </button>
     </form>
   )
