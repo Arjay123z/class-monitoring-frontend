@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CircleCheck, MonitorOff } from 'lucide-react'
 import { useLab } from '../../context/labContext'
@@ -6,6 +6,7 @@ import type { Student } from '../../data/students'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import './Classes.css'
 import './StudentAccounts.css'
+import Toast from '../../components/Toast'
 
 function StudentAccounts() {
   const { students, addStudent, renameStudent, setStudentActive } = useLab()
@@ -19,6 +20,8 @@ function StudentAccounts() {
   const [editName, setEditName] = useState('')
   const [editError, setEditError] = useState('')
   const [deactivating, setDeactivating] = useState<Student | null>(null)
+  const [toast, setToast] = useState('')
+  const clearToast = useCallback(() => setToast(''), [])
 
   const sorted = [...students].sort((a, b) => a.id.localeCompare(b.id))
 
@@ -79,6 +82,7 @@ function StudentAccounts() {
     }
     renameStudent(id, name)
     setEditingId(null)
+    setToast('Change saved.')
   }
 
   return (
@@ -180,7 +184,10 @@ function StudentAccounts() {
                                 <button
                                   type="button"
                                   className="cls-btn"
-                                  onClick={() => setStudentActive(s.id, true)}
+                                  onClick={() => 
+                                    {setStudentActive(s.id, true)
+                                    setToast('Change saved.')
+                                  }}
                                 >
                                   Reactivate
                                 </button>
@@ -256,10 +263,12 @@ function StudentAccounts() {
           onConfirm={() => {
             setStudentActive(deactivating.id, false)
             setDeactivating(null)
+            setToast('Change saved.')
           }}
           onCancel={() => setDeactivating(null)}
         />
       )}
+        {toast && <Toast message={toast} onDone={clearToast} />}
     </div>
   )
 }
