@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import type { FormEvent } from 'react'
-import { CircleCheck, MonitorOff } from 'lucide-react'
+import { CircleCheck, MonitorOff, Search } from 'lucide-react'
 import { useLab } from '../../context/labContext'
 import type { Student } from '../../data/students'
 import ConfirmDialog from '../../components/ConfirmDialog'
@@ -21,9 +21,16 @@ function StudentAccounts() {
   const [editError, setEditError] = useState('')
   const [deactivating, setDeactivating] = useState<Student | null>(null)
   const [toast, setToast] = useState('')
+  const [query, setQuery] = useState('')
   const clearToast = useCallback(() => setToast(''), [])
 
-  const sorted = [...students].sort((a, b) => a.id.localeCompare(b.id))
+  const q = query.trim().toLowerCase()
+  const sorted = [...students]
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .filter(
+      (s) =>
+        !q || s.id.toLowerCase().includes(q) || s.name.toLowerCase().includes(q),
+    )
 
   function handleCreate(event: FormEvent) {
     event.preventDefault()
@@ -95,6 +102,20 @@ function StudentAccounts() {
 
       <div className="cls-layout">
         <div className="cls-main">
+                    <div className="stu-toolbar">
+            <div className="stu-search">
+              <Search size={15} />
+              <input
+                aria-label="Search students"
+                placeholder="Search students"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
+            <span className="stu-count">
+              {sorted.length} {sorted.length === 1 ? 'account' : 'accounts'}
+            </span>
+          </div>
           <div className="cls-table-wrap">
             <table className="cls-table">
               <thead>
@@ -109,7 +130,9 @@ function StudentAccounts() {
                 {sorted.length === 0 ? (
                   <tr>
                     <td colSpan={4} className="cls-empty">
-                      No student accounts yet. Create one on the right.
+                      {query
+                        ? 'No accounts match your search.'
+                        : 'No student accounts yet. Create one on the right.'}
                     </td>
                   </tr>
                 ) : (
