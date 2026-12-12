@@ -1,10 +1,12 @@
-import { NavLink, Link } from 'react-router-dom'
+import { useState } from 'react'
+import { NavLink, useNavigate } from 'react-router-dom'
 import {
     LayoutDashboard, BookOpen, CirclePlay, Users, Send,
     ShieldCheck, Bell, Inbox, ClipboardList, LogOut,
 } from 'lucide-react'
 import { clearSession, getSessionId } from '../services/sessions'
 import { findInstructor } from '../data/instructor'
+import ConfirmDialog from './ConfirmDialog'
 import './Sidebar.css'
 
 const links = [
@@ -21,7 +23,13 @@ const links = [
 
 function Sidebar() {
     const instructor = findInstructor(getSessionId())
+    const [confirming, setConfirming] = useState(false)
+    const navigate = useNavigate()
 
+    function signOut() {
+        clearSession()
+        navigate('/instructor/login')
+}
     return (
         <aside className="sidebar">
             <div className="sidebar-brand">
@@ -42,12 +50,21 @@ function Sidebar() {
             </nav>
 
             <div className="sidebar-footer">
-                <Link to="/instructor/login" className="sidebar-link" onClick={clearSession}>
+                <button type="button" className="sidebar-link" onClick={() => setConfirming(true)}>
                     <LogOut size={18} />
                     <span>Sign out</span>
-                </Link>
+                </button>
                 <p>Signed in: {instructor?.fullName ?? 'Guest'}</p>
             </div>
+            {confirming && (
+                <ConfirmDialog
+                    title="Sign out of CBIT Lab Monitor?"
+                    message={`Signed in: ${instructor?.fullName ?? 'Guest'}. Your class and session settings are kept on the server.`}
+                    confirmLabel="Sign out"
+                    onConfirm={signOut}
+                    onCancel={() => setConfirming(false)}
+                />
+            )}
         </aside>
     )
 }
