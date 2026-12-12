@@ -184,8 +184,8 @@ function StudentAccounts() {
                                 <button
                                   type="button"
                                   className="cls-btn"
-                                  onClick={() => 
-                                    {setStudentActive(s.id, true)
+                                  onClick={() => {
+                                    setStudentActive(s.id, true)
                                     setToast('Change saved.')
                                   }}
                                 >

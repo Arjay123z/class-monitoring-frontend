@@ -1,8 +1,9 @@
-import { Bell, CirclePlay, Monitor } from "lucide-react";
+import { Bell, CirclePlay, Monitor, MonitorOff } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSession } from "../context/sessionContext";
 import { useConflicts } from "../context/conflictContext";
 import { useLab } from "../context/labContext";
+
 import './TopBar.css'
 
 function TopBar() {
@@ -39,10 +40,15 @@ function TopBar() {
             </div>
 
             <div className="topbar-right">
-                {session && (
+                {session ? (
                     <span className="topbar-chip">
                         <Monitor size={14} />
                         Monitoring active
+                    </span>
+                ) : (
+                    <span className="topbar-chip topbar-chip-off">
+                        <MonitorOff size={14} />
+                        Not monitoring
                     </span>
                 )}
 
