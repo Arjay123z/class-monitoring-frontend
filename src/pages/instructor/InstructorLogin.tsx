@@ -1,7 +1,7 @@
 import { saveSessions } from '../../services/sessions'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { CircleX, CircleCheck } from 'lucide-react'
 import { instructors } from '../../data/instructor'
 import { useLocation } from "react-router-dom";
@@ -15,6 +15,7 @@ function InstructorLogin() {
     const navigate = useNavigate()
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
+    const [showPassword, setShowPassword] = useState(false)
     const [error, setError] = useState<LoginError | null>(null)
     const location = useLocation();
     const state = location.state as {
@@ -51,7 +52,15 @@ function InstructorLogin() {
         setError(null)
         navigate('/instructor/select-class')
     }
+    function fillDemo() {
+        if (!username) setUsername('instructor.a')
+        if (!password) setPassword('password123')
+    }
 
+    function fillWrong() {
+        setUsername('instructor.a')
+        setPassword('wrong-password')
+    }
     return (
         <div className="login-page">
             <aside className="login-brand">
@@ -110,17 +119,27 @@ function InstructorLogin() {
             type="text"
             placeholder="Enter your username"
             value={username}
+            onFocus={fillDemo}
             onChange={(e) => setUsername(e.target.value)}
           />
-
           <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
+          <div className="login-password">
+            <input
+              id="password"
+              type={showPassword ? 'text' : 'password'}
+              placeholder="Enter your password"
+              value={password}
+              onFocus={fillDemo}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <button
+              type="button"
+              className="login-show"
+              onClick={() => setShowPassword((v) => !v)}
+            >
+              {showPassword ? 'Hide' : 'Show'}
+            </button>
+          </div>
 
           {error && (
             <div className="login-error" role="alert">
@@ -137,8 +156,10 @@ function InstructorLogin() {
           </button>
 
           <p className="login-footer">
-            New instructor?{' '}
-            <Link to="/instructor/register">Create an instructor account</Link>
+            Demo: click a field to fill in values.{' '}
+            <button type="button" className="login-link" onClick={fillWrong}>
+              Try a wrong password
+            </button>
           </p>
         </form>
       </main>

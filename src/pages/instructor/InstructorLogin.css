@@ -188,3 +188,38 @@
   font-size: 14px;
   margin-bottom: 2px;
 }
+
+.login-password {
+  position: relative;
+  align-self: stretch;
+  margin-bottom: 16px;
+}
+
+.login-password input {
+  width: 100%;
+  margin-bottom: 0;
+  padding-right: 56px;
+}
+
+.login-show {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.login-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--blue);
+  cursor: pointer;
+}
