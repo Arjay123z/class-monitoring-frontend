@@ -1,7 +1,7 @@
 # Class Monitoring and Management System – Frontend
 
 Frontend of the Class Monitoring and Management System for the Computer Laboratory of CBIT (College of Business and Information Technology), MSU-Naawan.
-Built with React, TypeScript, and Vite. It follows the project SRS (FR-01 to FR-15) and the Figma design, and it runs on mock data. There is no backend yet.
+Built with React, TypeScript, and Vite. It follows the project SRS (FR-01 to FR-15) and the Figma design, and it runs on mock data that is saved in the browser. There is no backend yet.
 
 - Live site: https://class-monitoring-frontend.vercel.app
 
@@ -39,7 +39,7 @@ Other scripts:
 | Username | `instructor.a` |
 | Password | `password123`  |
 
-You can also create a new instructor account from "Create an instructor account" on the sign-in page. New accounts exist only until the page is reloaded.
+You can also create a new instructor account from "Create an instructor account" on the sign-in page. New accounts are saved in the browser (localStorage), so they stay after a reload. "Reset demo data" on the Dashboard removes them.
 
 ### Suggested demo flow
 
@@ -80,7 +80,7 @@ Student client (PC-06): Sign in (with five error states), Materials, Submit your
 
 ## Mock data
 
-All data lives in memory and is defined in `src/data/`. Reloading the page resets it. Use in-app navigation, not typed URLs, to keep your changes during a demo.
+The starting data is defined in `src/data/`. While you use the app, changes are saved in the browser (localStorage, key prefix `cbit-lab-v2:`), so they survive a reload. "Reset demo data" on the Dashboard clears them and restores the files below. If the saved data's shape changes, bump the prefix in `src/hooks/usePersistentState.ts`.
 
 | File                | Content                                                         |
 | ------------------- | --------------------------------------------------------------- |
@@ -104,21 +104,25 @@ All data lives in memory and is defined in `src/data/`. Reloading the page reset
 
 - `src/pages/instructor/` – instructor screens
 - `src/pages/student/` – student client screens
-- `src/components/` – shared and student components (Sidebar, WorkstationCard, dialogs)
+- `src/components/` – shared and student components (Sidebar, TopBar, WorkstationCard, dialogs, toast)
 - `src/context/` – React context providers (lab, session, conflicts, rules, student, submissions, auto-save)
 - `src/data/` – mock data
+- `src/hooks/` – `usePersistentState` (localStorage) and `useInactivity`
 - `src/services/` – session helpers
-- `src/utils/` – small helpers
+- `src/utils/` – small helpers (time formatting, Reset demo data)
+- `Dockerfile`, `docker-compose.yml`, `nginx.conf` – Docker build (Node 24 build, nginx serves `dist`)
+- `vercel.json` – Vercel settings
 
 ## Limits of this prototype
 
 - Frontend only: no server, database or real monitoring. All workstation activity is mock data.
-- Student sign-in, sessions and conflicts are simulated in the browser and saved in localStorage. Use Reset demo data to start over.
+- Student sign-in, sessions and conflicts are simulated in the browser and saved in localStorage, so two tabs in the same browser stay in sync. Use Reset demo data to start over.
 - Files shown in Auto-save, Materials and Submissions are samples. Downloads are generated in the browser.
 - The backend and real-time monitoring are planned for the next phase.
 
 ## Deployment
 
 - Hosting: Vercel, connected to this GitHub repository.
-- CI: GitHub Actions (`.github/workflows/ci.yml`) installs, lints, and builds the project on every pull request and every push to main.
+- CI: GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, lint and build on every pull request and every push to main. It also runs `npm test` if a test script exists; there are no automated tests yet.
 - Every merge to main deploys automatically to production. Every pull request gets a Vercel preview link.
+- Docker: `docker compose up --build -d` builds the app and serves it with nginx on port 8080 (see Run with Docker).
